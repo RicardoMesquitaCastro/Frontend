@@ -18,6 +18,7 @@ export class RegistroService {
   }
 
   cadastrarPropriedade(dados: any): Observable<any> {
+    console.log("🚀 ~ RegistroService ~ cadastrarPropriedade ~ dados:", dados)
     return this.http.post('/api/propriedades', dados);
   }
 
