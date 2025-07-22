@@ -5,9 +5,9 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class RegistroService {
-  private baseUrl = 'http://localhost:3000/registros';
+  private baseUrl = 'http://localhost:3000'; // ⬅️ URL do seu backend
 
-  constructor(private http: HttpClient, private auth: AuthService) { }
+  constructor(private http: HttpClient, private auth: AuthService) {}
 
   private getAuthHeaders() {
     return {
@@ -18,15 +18,14 @@ export class RegistroService {
   }
 
   cadastrarPropriedade(dados: any): Observable<any> {
-    console.log("🚀 ~ RegistroService ~ cadastrarPropriedade ~ dados:", dados)
-    return this.http.post('/api/propriedades', dados);
+    return this.http.post(`${this.baseUrl}/api/propriedades`, dados);
   }
 
   cadastrarParametros(parametros: any): Observable<any> {
-    return this.http.post('/api/parametros', parametros, this.getAuthHeaders());
+    return this.http.post(`${this.baseUrl}/api/parametros`, parametros, this.getAuthHeaders());
   }
 
   listarRegistros() {
-    return this.http.get(this.baseUrl, this.getAuthHeaders());
+    return this.http.get(`${this.baseUrl}/registros`, this.getAuthHeaders());
   }
 }
