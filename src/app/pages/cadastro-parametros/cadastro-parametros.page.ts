@@ -46,7 +46,7 @@ export class CadastroParametrosPage {
     };
 
     this.registroService.cadastrarParametros(dados).subscribe({
-      next: () => this.router.navigate(['/pagina-final']), // Altere para sua rota de destino
+     // next: () => this.router.navigate(['/pagina-final']), // Altere para sua rota de destino
       error: () => this.erro = 'Erro ao enviar parâmetros.',
     });
 
