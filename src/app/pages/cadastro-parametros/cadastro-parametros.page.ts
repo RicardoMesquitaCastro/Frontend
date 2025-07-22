@@ -28,7 +28,7 @@ export class CadastroParametrosPage {
     private router: Router
   ) {}
 
-  cadastrar() {
+  cadastrarParametros() {
     if (!this.laticinio || !this.mesReferencia) {
       this.erro = 'Preencha os campos obrigatórios.';
       return;
@@ -45,7 +45,7 @@ export class CadastroParametrosPage {
       proteina: this.proteina,
     };
 
-    this.registroService.enviarParametros(dados).subscribe({
+    this.registroService.cadastrarParametros(dados).subscribe({
       next: () => this.router.navigate(['/pagina-final']), // Altere para sua rota de destino
       error: () => this.erro = 'Erro ao enviar parâmetros.',
     });

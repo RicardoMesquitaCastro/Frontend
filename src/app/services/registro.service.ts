@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 export class RegistroService {
   private baseUrl = 'http://localhost:3000/registros';
 
-  constructor(private http: HttpClient, private auth: AuthService) {}
+  constructor(private http: HttpClient, private auth: AuthService) { }
 
   private getAuthHeaders() {
     return {
@@ -18,15 +18,11 @@ export class RegistroService {
   }
 
   cadastrarPropriedade(dados: any): Observable<any> {
-  return this.http.post('/api/propriedades', dados);
-}
+    return this.http.post('/api/propriedades', dados);
+  }
 
-enviarParametros(parametros: any): Observable<any> {
-  return this.http.post('/api/parametros', parametros, this.getAuthHeaders());
-}
-
-  enviarRegistro(registro: any) {
-    return this.http.post(this.baseUrl, registro, this.getAuthHeaders());
+  cadastrarParametros(parametros: any): Observable<any> {
+    return this.http.post('/api/parametros', parametros, this.getAuthHeaders());
   }
 
   listarRegistros() {

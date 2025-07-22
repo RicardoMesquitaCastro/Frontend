@@ -22,7 +22,7 @@ export class CadastroContaPage {
   constructor(private auth: AuthService, private router: Router) {}
    //constructor( private router: Router) {}
 
-  cadastrar() {
+  cadastrarConta() {
     if (!this.name || !this.email || !this.password) {
       this.erro = 'Preencha todos os campos.';
       return;

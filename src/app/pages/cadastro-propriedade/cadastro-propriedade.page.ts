@@ -23,7 +23,7 @@ export class CadastroPropriedadePage {
     private registroService: RegistroService // ✅ injetar
   ) {}
 
-  cadastrar() {
+  cadastrarPropriedade() {
     if (!this.nomePropriedade || !this.municipio || !this.regiao) {
       this.erro = 'Preencha todos os campos.';
       return;
