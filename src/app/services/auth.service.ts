@@ -13,9 +13,13 @@ export class AuthService {
     return this.http.post<{ token: string }>(`${this.baseUrl}/login`, { email, password });
   }
 
-  register( name: string, email: string, password: string) {
-    return this.http.post<{ token: string }>(`${this.baseUrl}/register`, { email, password });
-  }
+  register(name: string, email: string, password: string) {
+  return this.http.post<{ token: string }>(`${this.baseUrl}/register`, {
+    nome: name,
+    email,
+    senha: password,
+  });
+}
 
   saveToken(token: string) {
     localStorage.setItem(this.tokenKey, token);

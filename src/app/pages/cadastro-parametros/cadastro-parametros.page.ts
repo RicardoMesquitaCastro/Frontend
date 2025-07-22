@@ -1,11 +1,14 @@
+
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { IonicModule } from '@ionic/angular';
+import { Router } from '@angular/router';
+import { RegistroService } from 'src/app/services/registro.service';
 
 @Component({
   selector: 'app-cadastro-parametros',
   standalone: true,
-  imports: [IonicModule, FormsModule], // Importante: ngModel exige FormsModule
+  imports: [IonicModule, FormsModule],
   templateUrl: './cadastro-parametros.page.html',
 })
 export class CadastroParametrosPage {
@@ -20,10 +23,12 @@ export class CadastroParametrosPage {
 
   erro = '';
 
-  constructor() {}
+  constructor(
+    private registroService: RegistroService,
+    private router: Router
+  ) {}
 
   cadastrar() {
-    // Aqui você pode enviar os dados para o backend
     if (!this.laticinio || !this.mesReferencia) {
       this.erro = 'Preencha os campos obrigatórios.';
       return;
@@ -40,7 +45,11 @@ export class CadastroParametrosPage {
       proteina: this.proteina,
     };
 
-    console.log('Dados enviados:', dados);
-    this.erro = ''; // limpar erro ao sucesso
+    this.registroService.enviarParametros(dados).subscribe({
+      next: () => this.router.navigate(['/pagina-final']), // Altere para sua rota de destino
+      error: () => this.erro = 'Erro ao enviar parâmetros.',
+    });
+
+    this.erro = '';
   }
 }
